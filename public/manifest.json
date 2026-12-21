@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "Tans — 无缝双语阅读助手",
+  "short_name": "Tans",
+  "version": "1.0.0",
+  "description": "面向技术网站、英文视频与 PDF 的无缝双语翻译阅读插件：智能跳过代码公式、YouTube 双语字幕、内置 PDF 双语阅读器与划词生词本。",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "src/pages/popup/index.html",
+    "default_title": "Tans 无缝双语阅读助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/pages/options/index.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["youtube-hook.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-page-translate": {
+      "suggested_key": {
+        "default": "Alt+T",
+        "mac": "Alt+T"
+      },
+      "description": "开启/关闭当前网页双语翻译"
+    },
+    "open-pdf-reader": {
+      "suggested_key": {
+        "default": "Alt+P",
+        "mac": "Alt+P"
+      },
+      "description": "打开 Tans PDF 双语阅读器"
+    },
+    "start-screenshot-translate": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "框选截图 AI 翻译与图表精讲"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*",
+        "pdf.worker.min.mjs",
+        "src/pages/pdf-reader/index.html",
+        "src/pages/vocab/index.html",
+        "src/pages/options/index.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
